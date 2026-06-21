@@ -1,0 +1,61 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <WarningsAsErrors>nullable</WarningsAsErrors>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <!-- NuGet package metadata -->
+    <PackageId>Feralnex.Sharp.Collections</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Tomasz Czech</Authors>
+    <Product>Feralnex.Sharp.Collections</Product>
+    <Description>
+      Custom high-performance collections for .NET 10 — buffers, queues, pools,
+      segments, native lists, and unsafe dictionary/list extensions built on
+      Feralnex.Sharp low-level utilities.
+    </Description>
+    <PackageTags>collections;buffer;queue;pool;segment;native;unsafe;performance;net10</PackageTags>
+    <PackageProjectUrl>https://github.com/Feralnex/Sharp.Collections</PackageProjectUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Copyright>Copyright (c) Tomasz Czech</Copyright>
+    <RepositoryUrl>https://github.com/Feralnex/Sharp.Collections</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReleaseNotes>https://github.com/Feralnex/Sharp.Collections/releases</PackageReleaseNotes>
+
+    <!-- Source-link: embed PDBs, ship symbol package -->
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.HighPerformance" Version="8.4.2" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="5.3.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.6" />
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="8.0.0" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Feralnex.Sharp">
+      <HintPath>..\..\Feralnex.Sharp\Feralnex.Sharp\bin\Release\net10.0\Feralnex.Sharp.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Include README and LICENSE in the package -->
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\LICENSE.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <!-- Bundle Feralnex.Sharp.dll alongside our assembly for NuGet consumers -->
+  <ItemGroup Condition=" Exists('..\..\Feralnex.Sharp\Feralnex.Sharp\bin\Release\net10.0\Feralnex.Sharp.dll') ">
+    <None Include="..\..\Feralnex.Sharp\Feralnex.Sharp\bin\Release\net10.0\Feralnex.Sharp.dll"
+          Pack="true" PackagePath="lib\net10.0\" Visible="false" />
+  </ItemGroup>
+
+</Project>
